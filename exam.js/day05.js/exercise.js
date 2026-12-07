@@ -4,7 +4,7 @@
 //     let highest = arr[0];
 //     let total = 0;
 
-//     for (let i = 0; i < arr.length; i++) {
+//     for (let i=0; i<arr.length; i++) {
 //         if (arr[i] < lowest) {
 //             lowest = arr[i];
 //         }
@@ -24,10 +24,21 @@
 //         average
 //     };
 // }
-
-
 //  console.log(getStats([12, 5, 23, 18, 4, 45, 32]));
-//02
+
+
+
+
+
+
+
+
+
+
+
+
+
+ //02
 
 // function combineWords(arr) {
 //     let lastWord = arr.pop();
@@ -122,19 +133,13 @@
 
 //3
 
-// function combineArray(arr1, arr2) {
-//     let result = [];
 
-//     for (let i = 0; i < arr1.length; i++) {
-//         result.push(arr1[i]);
-//     }
 
-//     for (let i = 0; i < arr2.length; i++) {
-//         result.push(arr2[i]);
-//     }
+// const num = [1,2,3];
+// const num2 =[4,5,6]; 
+// const results = num.concat(num2);
+// console.log(results)
 
-//     return result;
-// }
 
 //4
 
@@ -151,13 +156,9 @@
 //         }
 
 //     }
-
 //     return duplicate;
 // }
-
-// console.log(
-//     findDuplicate([1,2,2,3,3,4,5])
-// );
+//     console.log(findDuplicate([1, 2, 2, 2, 3, 3, 4, 5, 5]));
 
 
 
@@ -191,24 +192,24 @@
 
 ////////////////////
 
-function getPrimitive(arr) {
-    let result = [];
+// function getPrimitive(arr) {
+//     let result = [];
 
-    for (let i = 0; i < arr.length; i++) {
-        if (
-            typeof arr[i] !== "object" ||
-            arr[i] === null
-        ) {
-            result.push(arr[i]);
-        }
-    }
+//     for (let i = 0; i < arr.length; i++) {
+//         if (
+//             typeof arr[i] !== "object" ||
+//             arr[i] === null
+//         ) {
+//             result.push(arr[i]);
+//         }
+//     }
 
-    return result;
-}
+//     return result;
+// }
 
-console.log(
-    getPrimitive([1, [], undefined, {}, "string", {}, []])
-);
+// console.log(
+//     getPrimitive([1, [], undefined, {}, "string", {}, []])
+// );
 
 
 // function sumDuplicate(arr) {
@@ -232,40 +233,40 @@ console.log(
 
 
 
-function play(userChoice) {
+// function play(userChoice) {
 
-    const choices = [
-        "rock",
-        "paper",
-        "scissors"
-    ];
+//     const choices = [
+//         "rock",
+//         "paper",
+//         "scissors"
+//     ];
 
-    const computerChoice =
-        choices[Math.floor(Math.random() * 3)];
+//     const computerChoice =
+//         choices[Math.floor(Math.random() * 3)];
 
-    console.log("User:", userChoice);
-    console.log("Computer:", computerChoice);
+//     console.log("User:", userChoice);
+//     console.log("Computer:", computerChoice);
 
-    if (userChoice === computerChoice) {
-        return "Draw";
-    }
+//     if (userChoice === computerChoice) {
+//         return "Draw";
+//     }
 
-    if (
-        (userChoice === "rock" &&
-        computerChoice === "scissors") ||
+//     if (
+//         (userChoice === "rock" &&
+//         computerChoice === "scissors") ||
 
-        (userChoice === "paper" &&
-        computerChoice === "rock") ||
+//         (userChoice === "paper" &&
+//         computerChoice === "rock") ||
 
-        (userChoice === "scissors" &&
-        computerChoice === "paper")
-    ) {
-        return "Win";
-    }
+//         (userChoice === "scissors" &&
+//         computerChoice === "paper")
+//     ) {
+//         return "Win";
+//     }
 
-    return "Lose";
-}
+//     return "Lose";
+// }
 
-console.log(
-    play("rock")
-);
+// console.log(
+//     play("rock")
+// );
