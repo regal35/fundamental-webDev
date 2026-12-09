@@ -1,0 +1,68 @@
+<script>
+class Product {
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+    }
+  }
+
+  const products = [
+    new Product("Indomie Goreng", 3100, 1000),
+    new Product("Pepsodent", 1900, 100),
+    new Product("Teh Botol", 6000, 300),
+  ];
+
+  let printProducts = '';
+  products.forEach((value, index) => {
+    printProducts += `${index + 1}. ${value.name}: Rp${value.price} (${value.stock})\n`;
+  });
+
+  let selectedIndex;
+  do {
+    const inputProduct = prompt(`${printProducts}\nSelect product number to buy:`);
+    if (inputProduct === null) {
+      alert('Transaction cancelled.');
+      throw new Error('Cancelled by user');
+    }
+
+  selectedIndex = Number(inputProduct) - 1;
+  if (Number.isNaN(selectedIndex) || selectedIndex < 0 || selectedIndex >= products.length) {
+    alert('Product not found');
+    selectedIndex = -1;
+    }
+  } while (selectedIndex < 0);
+
+  const choosenProduct = products[selectedIndex];
+
+  let quantity;
+  do {
+    const inputQty = prompt(`Input Quantity (Stock available: ${choosenProduct.stock}):`);
+    if (inputQty === null) {
+      alert('Transaction cancelled.');
+      throw new Error('Cancelled by user');
+    }
+
+    quantity = Number(inputQty);
+    if (Number.isNaN(quantity) || quantity <= 0) {
+      alert('Please enter a valid quantity greater than 0');
+      quantity = -1;
+    } else if (quantity > choosenProduct.stock) {
+      alert('Insufficient product stock');
+      quantity = -1;
+    }
+  } while (quantity <= 0);
+
+  choosenProduct.stock -= quantity;
+  const totalPrice = quantity * choosenProduct.price;
+
+  alert(
+    `${choosenProduct.name}: ${quantity}x ${choosenProduct.price}
+     = Rp${totalPrice.toLocaleString('id-ID')}`
+  );
+</script>
+
+
+
+
+
